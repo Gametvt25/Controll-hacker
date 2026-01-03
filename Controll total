@@ -1,0 +1,71 @@
+```python
+import tkinter as tk
+from tkinter import messagebox
+
+def start_control():
+    user = user_entry.get()
+    if user:
+        messagebox.showinfo("Info", f"Empezando a controlar a {user}")
+        control_label.config(text=f"Controlando a: {user}")
+    else:
+        messagebox.showwarning("Advertencia", "Por favor, ingresa un usuario.")
+
+def stop_control():
+    control_label.config(text="Controlando a: Ninguno")
+
+# Crear la ventana principal
+root = tkk()
+root.title("Control de Usuario")
+root.geometry("300x200")
+root.config(bg="blue")
+
+# Botón para cerrar la ventana
+close_button = tk.Button(root, text="✖", command=root.quit, bg="red", fgwhite")
+close_button.place(x=0, y=0)
+
+# Etiqueta para el usuario
+user_label = tk.Label(root, text="Usuario:", bg="blue", fg="white")
+user_label.pack(pady=10)
+
+# Entrada para el usuario
+user_entry = tk.Entry)
+user_entry.pack(pady=5)
+
+# Botón para empezar a controlar
+start_button = tk.Button(root, text="OKK", command=start_control, bg="red", fg="white")
+start_button.pack(side=tk.LEFT, padx=5)
+
+# Botón para dejar de controlar
+stop_button = tk.Button(root, text="Descontrol", command=stop_control, bg="black", fg="white")
+stop_button.pack(side=tk.LEFT, padx=5)
+
+# Etiqueta para mostrar el estado de control
+control_label = tk.Label, text="Controlando a: Ninguno", bg="blue", fg="white")
+control_label.pack(pady=20)
+
+# Ejecutar el bucle principal
+root.mainloop()
+```
+
+### Explicación del Script:
+
+1. **Ventana Principal**:
+   - Se crea ventana principal con un fondo azul (`bg="blue"`).
+   - Se configura el tamaño de la ventana y el título.
+
+2. **Botón de Cierre**:
+   - Se coloca un botón de cierre en la esquina superior izquierda con un fondo rojo (`bg="red"`) y texto blanco (`fg="white"`).
+
+3. **Entrada de Usuario**:
+   - Se añade una etiqueta y una entrada de texto para que el usuario ingrese el nombre del usuario a controlar.
+
+4. **Botones de Control**:
+   - `OKK`: Este botón, fondo rojo, inicia el control del usuario seleccionado.
+   - `Descontrol`: Este botón, con fondo negro, detiene el control del usuario.
+
+5. **Etiqueta de Estado**:
+   - Una etiqueta que muestra el estado actual del control (si está controlando a un o no).
+
+6. **Funciones**:
+   - `start_control()`: Inicia el control del usuario ingresado.
+   - `stop_control()`: Detiene el control del usuario.
